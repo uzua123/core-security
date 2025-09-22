@@ -1,0 +1,78 @@
+
+/* Oculta botones por aria-label */
+/* button[aria-label="Importar"],
+button[aria-label="Cancelar"] {
+  display: none !important;
+} 
+  
+Color secondary:#9bba3c
+Este es mi color primario primary: #0769a8
+Este es mi color segundario secondary: #9bba3c
+*/
+
+/* body{
+  background: #ffffff;
+} */
+
+/* Card */
+.myapp-bg-primary-card {
+  border-radius: 12px;
+  background: linear-gradient(0deg, rgba(7, 105, 168, 0.5), rgba(7, 105, 168, 0.5)), 
+              linear-gradient(92.54deg, rgb(67, 148, 200) 47.88%, #ffffff 100.01%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  color: #fff;
+}
+
+.myapp-bg-secondary-card {
+  border-radius: 12px;
+  background: linear-gradient(0deg, rgba(153, 189, 62, 0.5), rgba(153, 189, 62, 0.5)),
+              linear-gradient(92.54deg, #b3d458 47.88%, #ffffff 100.01%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  color: #fff;
+}
+
+/* Bordes */
+.myapp-border-primary {
+  border: 1px solid #0769a8;
+  /* border-radius: 8px; */
+}
+
+.myapp-border-secondary {
+  border: 1px solid #99bd3e;
+  /* border-radius: 8px; */
+}
+
+/* Pnael */
+.myapp-bg-primary-panel {
+  background: linear-gradient(0deg, rgba(7, 105, 168, 0.5), rgba(7, 105, 168, 0.5)), 
+              linear-gradient(92.54deg, rgb(67, 148, 200) 47.88%, #ffffff 100.01%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  color: #fff;
+}
+
+.myapp-bg-secondary-panel {
+  background: linear-gradient(0deg, rgba(153, 189, 62, 0.5), rgba(153, 189, 62, 0.5)),
+              linear-gradient(92.54deg, #b3d458 47.88%, #ffffff 100.01%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  color: #fff;
+}
+
+
+
+
+
+
+
+
+
+
+
+.custom-tree .p-tree .p-treenode-content.p-highlight {
+  background-color: #0769a8; /* primario */
+  color: white;
+}
+
+.custom-tree .p-tree {
+  border-color: #9bba3c; /* secundario */
+}
+

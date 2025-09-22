@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Restablecer contraseña</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f4f4; font-family: Arial, sans-serif;">
+    <div style="max-width: 600px; margin: 20px auto; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+            <!-- Logo -->
+            <tr>
+                <td align="center" style="padding: 15px;">
+                    <img src="https://i.imgur.com/M886iYm.png"
+                         alt="Logo Ts Security"
+                         style="width: 30%; max-width: 180px; height: auto; display: block; margin: 0 auto;" />
+                </td>
+            </tr>
+
+            <!-- Título -->
+            <tr>
+                <td align="center" style="padding: 10px;">
+                    <div style="color: #000080; font-family: Arial, sans-serif; font-size: 20px; font-weight: 600;">
+                        Te ayudamos a restablecer tu contraseña
+                    </div>
+                </td>
+            </tr>
+
+            <!-- Contenido -->
+            <tr>
+                <td bgcolor="#e7eeee" style="padding: 0;">
+                    <div style="color: #1e1e1f; font-family: sans-serif; line-height: 1.6; text-align: left;">
+                        <div style="padding: 27px 25%;">
+                            <p>Hola <b>[USUARIO]</b>,</p>
+                            <p>Parece que solicitaste restablecer tu contraseña. No te preocupes, estamos aquí para ayudarte.</p>
+                            <p>A continuación, te proporcionamos el <b>código de verificación</b> que necesitas para continuar:</p>
+
+                            <p style="text-align: center; font-size: 18px; font-weight: bold; letter-spacing: 3px; margin: 25px 0;">
+                                [CODIGO]
+                            </p>
+
+                            <p>Ingresa este código en la pantalla de recuperación para continuar.</p>
+
+                            <div style="font-size: 15px; color: #d32f2f; margin: 20px 0;">
+                                <b>Importante:</b> Este código es personal y temporal. <b>Nunca lo compartas con nadie</b>. El equipo de Ts Security <b>nunca te pedirá este código por llamada, mensaje o correo</b>. Si no realizaste esta solicitud, simplemente ignora este mensaje; tu cuenta seguirá segura.
+                            </div>
+
+                            <p>¡Estamos aquí para ayudarte!</p>
+                            <p><b>El equipo de Ts Security</b></p>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+                <td align="center" bgcolor="#005ba9" style="padding: 30px 20px; color: #ffffff; font-family: Arial, sans-serif; font-size: 12px;">
+                    <img src="https://i.imgur.com/M886iYm.png"
+                         alt="Logo Ts Security"
+                         style="height: 121px; width: 282px; border: 0; display: block; margin: 0 auto 15px;" />
+                    © Team Soft.<br />
+                    Central +51 986 653 695<br /><br />
+                    Calle Las Camelias 164, Piso 5, San Isidro - Lima, Perú
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

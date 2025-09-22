@@ -1,0 +1,290 @@
+/* eslint-disable @next/next/no-img-element */
+'use client';
+import { Button } from 'primereact/button';
+import { SortOrder } from 'primereact/datatable';
+import { Dialog } from 'primereact/dialog';
+import { InputText } from 'primereact/inputtext';
+import { Toast } from 'primereact/toast';
+import { classNames } from 'primereact/utils';
+import React, { useEffect, useRef, useState } from 'react';
+import { Badge } from 'primereact/badge';
+import { Checkbox, CheckboxChangeEvent } from 'primereact/checkbox';
+import { ConfirmDialog, confirmDialog } from 'primereact/confirmdialog';
+import { useForm, Controller, SubmitHandler } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as yup from 'yup';
+
+// Service
+import { useDebouncedValue } from '@/app/shared/hooks/useDebouncedValue';
+import { EmpresaPaginated, EmpresaSave } from '../empresas/interfaces/empresa.interface';
+import { useEmpresaById, useEmpresas, useSaveOrUpdateEmpresa, useDeleteEmpresa } from '../empresas/hooks/empresa.hook';
+import GenericPaginator from '@/app/shared/components/paginators/PaginatorBasic';
+import DynamicDataTable from '@/app/shared/components/tables/DynamicDataTable';
+
+// Esquema de validación con Yup
+const validationSchema = yup.object({
+    razonSocial: yup.string().required('La razón social es obligatoria').min(3, 'Mínimo 3 caracteres'),
+    estado: yup.boolean().default(true)
+});
+
+type FormData = yup.InferType<typeof validationSchema>;
+
+const EmpresasPrueba = () => {
+    const emptyEmpresa: EmpresaSave = {
+        id: 0,
+        razonSocial: '',
+        estado: true
+    };
+
+    const [totalRecords, setTotalRecords] = useState(0);
+    const [first, setFirst] = useState(0);
+    const [rows, setRows] = useState(10);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [sortField, setSortField] = useState('');
+    const [sortOrder, setSortOrder] = useState(1 as SortOrder);
+    const [sortOrderNumber, setSortOrderNumber] = useState(1);
+    const [textSearch, setTextSearch] = useState('');
+    const debouncedSearch = useDebouncedValue(textSearch, 500);
+
+    const [empresas, setEmpresas] = useState<EmpresaPaginated[]>([]);
+    const [empresaDialog, setEmpresaDialog] = useState(false);
+    const [empresa, setEmpresa] = useState<EmpresaSave>(emptyEmpresa);
+    const toast = useRef<Toast>(null);
+
+    const [selectedEmpresaId, setSelectedEmpresaId] = useState<number>(0);
+    const { data: empresaById, refetch: fetchEmpresaById } = useEmpresaById(selectedEmpresaId, false);
+
+    // Para controlar la primera carga
+    const [firstLoad, setFirstLoad] = useState(true);
+    const { data, isLoading, refetch } = useEmpresas(
+        {
+            pageNumber: currentPage,
+            pageSize: rows,
+            sortField,
+            sortOrder: sortOrderNumber,
+            textSearch: debouncedSearch
+        },
+        firstLoad
+    );
+
+    // Una vez que carga por primera vez, desactiva `enabled` y activa uso de `refetch`
+    useEffect(() => {
+        if (firstLoad && !isLoading && data) {
+            setEmpresas(data.data.items as EmpresaPaginated[]);
+            setTotalRecords(data.data.totalCount as number);
+            setFirstLoad(false);
+        } else if (!firstLoad && data) {
+            setEmpresas(data.data.items as EmpresaPaginated[]);
+            setTotalRecords(data.data.totalCount as number);
+        }
+    }, [data]);
+
+    // Escucha los cambios y ejecuta manualmente
+    useEffect(() => {
+        if (!firstLoad) {
+            setCurrentPage(1);
+            refetch();
+        }
+    }, [debouncedSearch]);
+
+    // Solo debe reaccionar a paginación y orden
+    useEffect(() => {
+        if (!firstLoad) {
+            refetch();
+        }
+    }, [currentPage, rows, sortField, sortOrderNumber]);
+
+    useEffect(() => {
+        if (selectedEmpresaId) {
+            fetchEmpresaById();
+        }
+    }, [selectedEmpresaId]);
+
+    useEffect(() => {
+        if (selectedEmpresaId && empresaById?.data) {
+            const emp = empresaById.data;
+            const newData: EmpresaSave = {
+                id: emp.id,
+                razonSocial: emp.razonSocial,
+                estado: emp.estado === 1
+            };
+            setEmpresa(newData);
+            reset(newData);
+            setEmpresaDialog(true);
+        }
+    }, [selectedEmpresaId, empresaById]);
+
+    // react-hook-form
+    const {
+        control,
+        handleSubmit,
+        reset,
+        formState: { errors }
+    } = useForm<FormData>({
+        resolver: yupResolver(validationSchema),
+        defaultValues: {
+            razonSocial: '',
+            estado: true
+        }
+    });
+
+    const openNew = () => {
+        setEmpresa(emptyEmpresa);
+        reset({ razonSocial: '', estado: true });
+        setEmpresaDialog(true);
+    };
+    const mutation = useSaveOrUpdateEmpresa(toast);
+    const deleteMutation = useDeleteEmpresa(toast);
+
+    const saveEmpresa: SubmitHandler<FormData> = (data) => {
+        const empresaToSave: EmpresaSave = {
+            id: empresa.id,
+            razonSocial: data.razonSocial,
+            estado: data.estado
+        };
+
+        mutation.mutate(empresaToSave, {
+            onSuccess: (data) => {
+                setEmpresaDialog(false);
+                setEmpresa(emptyEmpresa);
+                refetch();
+            }
+        });
+    };
+
+    const editEmpresa = (empresaData: EmpresaPaginated) => {
+        setSelectedEmpresaId(0);
+        setTimeout(() => {
+            setSelectedEmpresaId(empresaData.id);
+        }, 0);
+    };
+
+    const deleteEmpresa = (empresaData: EmpresaPaginated) => {
+        showConfirm(empresaData.id);
+    };
+
+    const showConfirm = (id: number) => {
+        confirmDialog({
+            message: '¿Estás seguro de eliminar este registro?',
+            header: 'Confirmación',
+            icon: 'pi pi-exclamation-triangle',
+            acceptLabel: 'Sí, eliminar',
+            rejectLabel: 'Cancelar',
+            acceptIcon: 'pi pi-thumbs-up',
+            rejectIcon: 'pi pi-thumbs-down',
+            acceptClassName: 'p-button-raised',
+            rejectClassName: 'p-button-secondary p-button-outlined p-button-raised',
+            accept: () => {
+                deleteMutation.mutate(id, {
+                    onSuccess: () => {
+                        refetch(); // Refresca la lista
+                    }
+                });
+            }
+        });
+    };
+
+    const hideDialog = () => {
+        setSelectedEmpresaId(0);
+        setEmpresa(emptyEmpresa);
+        reset({ razonSocial: '', estado: true });
+        setEmpresaDialog(false);
+    };
+
+    // Templates
+    const estadoBodyTemplate = (rowData: EmpresaPaginated) => <Badge value={rowData.nombreEstado} severity={rowData.estado ? 'success' : 'danger'} />;
+    const header = (
+        <div className="flex justify-content-between">
+            <Button label="Nuevo" icon="pi pi-plus" className="mr-2" onClick={openNew} raised />
+            <span className="p-input-icon-left">
+                <i className="pi pi-search" />
+                <InputText placeholder="Buscar" value={textSearch} onChange={(e) => setTextSearch(e.target.value)} />
+            </span>
+        </div>
+    );
+
+    const empresaDialogFooter = (
+        <>
+            <Button label="Cancelar" icon="pi pi-times" severity="secondary" outlined raised onClick={hideDialog} />
+            <Button label="Guardar" icon="pi pi-check" raised type="submit" form="empresaForm" />
+        </>
+    );
+
+    return <div className="grid">
+                <div className="col-12">
+                    <div className="card">
+                        <Toast ref={toast} />
+                        <div className="col-12 pb-4">
+                            <h5 className="m-0">Listado empresas</h5>
+                        </div>
+                        <div className="col-12">{header}</div>
+                        <div className="col-12">
+                            <DynamicDataTable<EmpresaPaginated>
+                                data={empresas}
+                                columns={[
+                                    {
+                                        field: 'numeroFila',
+                                        header: '#'
+                                    },
+                                    {
+                                        field: 'razonSocial',
+                                        header: 'Razón Social',
+                                        sortable: true
+                                    },
+                                    {
+                                        field: 'estado',
+                                        header: 'Estado',
+                                        body: estadoBodyTemplate
+                                    }
+                                ]}
+                                loading={isLoading}
+                                onEdit={editEmpresa}
+                                onDelete={deleteEmpresa}
+                                showActions={true}
+                                totalRecords={totalRecords}
+                                rows={rows}
+                                first={first}
+                                // onPage={onPageChange}
+                                sortField={sortField}
+                                sortOrder={sortOrder}
+                                onSortChange={(field: any, order: any) => {
+                                    setSortField(field);
+                                    setSortOrder(order);
+                                    setSortOrderNumber(order);
+                                    // refetch();
+                                }}
+                            />
+
+                            <GenericPaginator
+                                first={first}
+                                rows={rows}
+                                totalRecords={totalRecords}
+                                onPageChange={(event: any) => {
+                                    setFirst(event.first);
+                                    setRows(event.rows);
+                                    setCurrentPage(event.page + 1);
+                                }}
+                            />
+                        </div>
+                        <Dialog visible={empresaDialog} style={{ width: '450px' }} header="Crear empresa" modal className="p-fluid" footer={empresaDialogFooter} onHide={hideDialog}>
+                            <form id="empresaForm" onSubmit={handleSubmit(saveEmpresa)}>
+                                <div className="field">
+                                    <label htmlFor="razonSocial">Razón Social</label>
+                                    <Controller name="razonSocial" control={control} render={({ field }) => <InputText id="razonSocial" {...field} autoFocus className={classNames({ 'p-invalid': errors.razonSocial })} />} />
+                                    {errors.razonSocial && <small className="p-error">{errors.razonSocial.message}</small>}
+                                </div>
+                                <div className="field-checkbox mt-3">
+                                    <Controller name="estado" control={control} render={({ field }) => <Checkbox inputId="estado" checked={field.value} onChange={(e: CheckboxChangeEvent) => field.onChange(e.checked)} />} />
+                                    <label htmlFor="estado" className="ml-2">
+                                        Activo
+                                    </label>
+                                </div>
+                            </form>
+                        </Dialog>
+                        <ConfirmDialog />
+                    </div>
+                </div>
+            </div>;
+};
+
+export default EmpresasPrueba;

@@ -1,0 +1,70 @@
+{
+  "data": [
+    {
+      "numeroFila": 1,
+      "id": 401,
+      "nombreMenu": "Mantenimiento",
+      "aplicacion": "TS Security",
+      "menuPadre": "-",
+      "ruta": "-",
+      "orden": 0,
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 2,
+      "id": 402,
+      "nombreMenu": "Usuarios",
+      "aplicacion": "TS Security",
+      "menuPadre": "Mantenimiento",
+      "ruta": "/usuarios",
+      "orden": 1,
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 3,
+      "id": 403,
+      "nombreMenu": "Roles",
+      "aplicacion": "TS Security",
+      "menuPadre": "Mantenimiento",
+      "ruta": "/roles",
+      "orden": 2,
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    },
+    {
+      "numeroFila": 4,
+      "id": 404,
+      "nombreMenu": "Reportes",
+      "aplicacion": "TS Security",
+      "menuPadre": "-",
+      "ruta": "-",
+      "orden": 0,
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 5,
+      "id": 405,
+      "nombreMenu": "Reporte usuarios",
+      "aplicacion": "TS Security",
+      "menuPadre": "Reportes",
+      "ruta": "/reporte-usuarios",
+      "orden": 1,
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 6,
+      "id": 406,
+      "nombreMenu": "Auditoría",
+      "aplicacion": "TS Security",
+      "menuPadre": "Reportes",
+      "ruta": "/auditoria",
+      "orden": 2,
+      "estado": 1,
+      "nombreEstado": "Activo"
+    }
+  ]
+}

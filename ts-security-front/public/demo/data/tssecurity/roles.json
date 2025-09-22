@@ -1,0 +1,58 @@
+{
+  "data": [
+    {
+      "numeroFila": 1,
+      "id": 101,
+      "rol": "Administrador",
+      "empresa": "TeamSoft",
+      "rolPadre": "-",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 2,
+      "id": 102,
+      "rol": "Soporte Técnico",
+      "empresa": "TeamSoft",
+      "rolPadre": "Administrador",
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    },
+    {
+      "numeroFila": 3,
+      "id": 103,
+      "rol": "Ventas",
+      "empresa": "TeamSoft",
+      "rolPadre": "Administrador",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 4,
+      "id": 104,
+      "rol": "Marketing",
+      "empresa": "TeamSoft",
+      "rolPadre": "Ventas",
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    },
+    {
+      "numeroFila": 5,
+      "id": 105,
+      "rol": "Producto",
+      "empresa": "TeamSoft",
+      "rolPadre": "Marketing",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 6,
+      "id": 106,
+      "rol": "Finanzas",
+      "empresa": "TeamSoft",
+      "rolPadre": "Administrador",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    }
+  ]
+}

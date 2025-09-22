@@ -1,0 +1,70 @@
+{
+  "data": [
+    {
+      "numeroFila": 1,
+      "id": 101,
+      "usuario": "María Torres",
+      "rol": "Administrador",
+      "empresa": "Team Soft S.A.C.",
+      "fechaAsignacion": "10/03/2024",
+      "fechaExpiracion": "10/03/2025",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 2,
+      "id": 102,
+      "usuario": "Juan López",
+      "rol": "Seguridad",
+      "empresa": "Team Soft S.A.C.",
+      "fechaAsignacion": "15/01/2024",
+      "fechaExpiracion": "15/01/2025",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 3,
+      "id": 103,
+      "usuario": "Valeria Ramírez",
+      "rol": "Ventas",
+      "empresa": "Team Soft S.A.C.",
+      "fechaAsignacion": "01/05/2024",
+      "fechaExpiracion": "01/05/2025",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 4,
+      "id": 104,
+      "usuario": "Ricardo Castillo",
+      "rol": "Almacén",
+      "empresa": "Team Soft S.A.C.",
+      "fechaAsignacion": "20/02/2024",
+      "fechaExpiracion": "20/02/2025",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 5,
+      "id": 105,
+      "usuario": "Sandra González",
+      "rol": "Parámetros",
+      "empresa": "Team Soft S.A.C.",
+      "fechaAsignacion": "05/04/2024",
+      "fechaExpiracion": "05/04/2025",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 6,
+      "id": 106,
+      "usuario": "Carlos Mendoza",
+      "rol": "Reportes",
+      "empresa": "Team Soft S.A.C.",
+      "fechaAsignacion": "12/06/2024",
+      "fechaExpiracion": "12/06/2025",
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    }
+  ]
+}

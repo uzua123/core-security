@@ -1,0 +1,52 @@
+{
+  "data": [
+    {
+      "numeroFila": 1,
+      "id": 301,
+      "aplicacion": "TS Security",
+      "empresa": "Team Soft S.A.C.",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 2,
+      "id": 302,
+      "aplicacion": "InnovaERP",
+      "empresa": "InnovaSoft Perú EIRL",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 3,
+      "id": 303,
+      "aplicacion": "CloudPay",
+      "empresa": "Cloud Technologies",
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    },
+    {
+      "numeroFila": 4,
+      "id": 304,
+      "aplicacion": "DigitalVentas",
+      "empresa": "Digital S.A.C.",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 5,
+      "id": 305,
+      "aplicacion": "TecnoHR",
+      "empresa": "Tecno Systems",
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    },
+    {
+      "numeroFila": 6,
+      "id": 306,
+      "aplicacion": "LogicCRM",
+      "empresa": "Logic Group",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    }
+  ]
+}

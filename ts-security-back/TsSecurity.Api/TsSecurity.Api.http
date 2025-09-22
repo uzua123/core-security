@@ -1,0 +1,6 @@
+@TsSecurity.Api_HostAddress = https://localhost:7127/api
+
+GET {{TsSecurity.Api_HostAddress}}/common/empresas
+Accept: application/json
+
+###

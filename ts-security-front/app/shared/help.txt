@@ -1,0 +1,6 @@
+// COLOR lara-light-indigo ORIGINAL
+// border-color: #6366F1;
+// background: #6366F1;
+
+// nuevo color
+// #035984 - este es el color empresa : #006aaa

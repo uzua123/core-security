@@ -1,0 +1,46 @@
+{
+  "data": [
+    {
+      "numeroFila": 1,
+      "id": 201,
+      "razonSocial": "Team Soft S.A.C.",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 2,
+      "id": 202,
+      "razonSocial": "InnovaSoft Perú EIRL",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 3,
+      "id": 203,
+      "razonSocial": "Cloud Technologies",
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    },
+    {
+      "numeroFila": 4,
+      "id": 204,
+      "razonSocial": "Digital S.A.C.",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 5,
+      "id": 205,
+      "razonSocial": "Tecno Systems",
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    },
+    {
+      "numeroFila": 6,
+      "id": 206,
+      "razonSocial": "Logic Group",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    }
+  ]
+}

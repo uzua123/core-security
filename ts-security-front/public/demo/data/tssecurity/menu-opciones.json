@@ -1,0 +1,84 @@
+{
+    "data": [
+        {
+            "key": "0",
+            "label": "Configuración",
+            "data": "Configuration Folder",
+            "icon": "pi pi-fw pi-cog",
+            "children": [
+                {
+                    "key": "0-0",
+                    "label": "Gestión parámetro",
+                    "data": "Work Folder",
+                    "icon": "pi pi-fw pi-cog",
+                    "children": [
+                        {
+                            "key": "0-0-0",
+                            "label": "Consultar",
+                            "icon": "pi pi-fw pi-file",
+                            "data": "Listar Document"
+                        },
+                        {
+                            "key": "0-0-1",
+                            "label": "Crear",
+                            "icon": "pi pi-fw pi-file",
+                            "data": "Agrega Document"
+                        },
+                        {
+                            "key": "0-0-2",
+                            "label": "Editar",
+                            "icon": "pi pi-fw pi-file",
+                            "data": "Editar Document"
+                        },
+                        {
+                            "key": "0-0-3",
+                            "label": "Eliminar",
+                            "icon": "pi pi-fw pi-file",
+                            "data": "Eliminar Document"
+                        }
+                    ]
+                },
+                {
+                    "key": "0-1",
+                    "label": "Gestión empresas",
+                    "data": "Home Folder",
+                    "icon": "pi pi-fw pi-home",
+                    "children": [
+                        {
+                            "key": "0-1-0",
+                            "label": "Consultar",
+                            "icon": "pi pi-fw pi-file",
+                            "data": "Invoices for this month"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "1",
+            "label": "Reportes",
+            "data": "Events Folder",
+            "icon": "pi pi-fw pi-calendar",
+            "children": [
+                {
+                    "key": "1-0",
+                    "label": "Meeting",
+                    "icon": "pi pi-fw pi-calendar-plus",
+                    "data": "Meeting"
+                },
+                {
+                    "key": "1-1",
+                    "label": "Product Launch",
+                    "icon": "pi pi-fw pi-calendar-plus",
+                    "data": "Product Launch"
+                },
+                {
+                    "key": "1-2",
+                    "label": "Report Review",
+                    "icon": "pi pi-fw pi-calendar-plus",
+                    "data": "Report Review"
+                }
+            ]
+        }
+    ]
+}

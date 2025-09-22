@@ -1,0 +1,58 @@
+{
+  "data": [
+    {
+      "numeroFila": 1,
+      "id": 201,
+      "nombreCompleto": "Juan Pérez",
+      "empresa": "Team Soft S.A.C.",
+      "correo": "juan.perez@teamsoft.com",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 2,
+      "id": 202,
+      "nombreCompleto": "María González",
+      "empresa": "Team Soft S.A.C.",
+      "correo": "maria.gonzalez@teamsoft.com",
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    },
+    {
+      "numeroFila": 3,
+      "id": 203,
+      "nombreCompleto": "Carlos Ramírez",
+      "empresa": "Team Soft S.A.C.",
+      "correo": "carlos.ramirez@teamsoft.com",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 4,
+      "id": 204,
+      "nombreCompleto": "Ana Torres",
+      "empresa": "Team Soft S.A.C.",
+      "correo": "ana.torres@teamsoft.com",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 5,
+      "id": 205,
+      "nombreCompleto": "Luis Mendoza",
+      "empresa": "Team Soft S.A.C.",
+      "correo": "luis.mendoza@teamsoft.com",
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    },
+    {
+      "numeroFila": 6,
+      "id": 206,
+      "nombreCompleto": "Patricia Rojas",
+      "empresa": "Team Soft S.A.C.",
+      "correo": "patricia.rojas@teamsoft.com",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    }
+  ]
+}

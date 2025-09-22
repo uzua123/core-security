@@ -1,0 +1,58 @@
+{
+  "data": [
+    {
+      "numeroFila": 1,
+      "id": 31,
+      "motivo": "Vacaciones",
+      "fechaInicio": "01/08/2025",
+      "fechaFin": "10/08/2025",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 2,
+      "id": 32,
+      "motivo": "Descanso Médico",
+      "fechaInicio": "15/07/2025",
+      "fechaFin": "20/07/2025",
+      "estado": 0,
+      "nombreEstado": "Finalizado"
+    },
+    {
+      "numeroFila": 3,
+      "id": 33,
+      "motivo": "Licencia sin goce",
+      "fechaInicio": "01/09/2025",
+      "fechaFin": "30/09/2025",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 4,
+      "id": 34,
+      "motivo": "Permiso personal",
+      "fechaInicio": "05/06/2025",
+      "fechaFin": "07/06/2025",
+      "estado": 0,
+      "nombreEstado": "Finalizado"
+    },
+    {
+      "numeroFila": 5,
+      "id": 35,
+      "motivo": "Vacaciones",
+      "fechaInicio": "20/12/2025",
+      "fechaFin": "05/01/2026",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 6,
+      "id": 36,
+      "motivo": "Licencia por estudios",
+      "fechaInicio": "01/10/2025",
+      "fechaFin": "30/11/2025",
+      "estado": 1,
+      "nombreEstado": "Activo"
+    }
+  ]
+}

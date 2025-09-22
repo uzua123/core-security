@@ -1,0 +1,70 @@
+{
+  "data": [
+    {
+      "numeroFila": 1,
+      "id": 1,
+      "nombreParametro": "Estado",
+      "valor": "-",
+      "parametroPadre": "-",
+      "orden": 0,
+      "porDefecto": false,
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 2,
+      "id": 2,
+      "nombreParametro": "Activo",
+      "valor": "1",
+      "parametroPadre": "Estado",
+      "orden": 1,
+      "porDefecto": true,
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 3,
+      "id": 3,
+      "nombreParametro": "Inactivo",
+      "valor": "0",
+      "parametroPadre": "Estado",
+      "orden": 2,
+      "porDefecto": false,
+      "estado": 0,
+      "nombreEstado": "Inactivo"
+    },
+    {
+      "numeroFila": 4,
+      "id": 4,
+      "nombreParametro": "TipoMFA",
+      "valor": "-",
+      "parametroPadre": "-",
+      "orden": 0,
+      "porDefecto": false,
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 5,
+      "id": 5,
+      "nombreParametro": "Email",
+      "valor": "0",
+      "parametroPadre": "TipoMFA",
+      "orden": 1,
+      "porDefecto": true,
+      "estado": 1,
+      "nombreEstado": "Activo"
+    },
+    {
+      "numeroFila": 6,
+      "id": 6,
+      "nombreParametro": "SMS",
+      "valor": "1",
+      "parametroPadre": "TipoMFA",
+      "orden": 2,
+      "porDefecto": true,
+      "estado": 1,
+      "nombreEstado": "Activo"
+    }
+  ]
+}

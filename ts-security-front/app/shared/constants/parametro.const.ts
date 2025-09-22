@@ -1,0 +1,5 @@
+export const PARAMETRO_COD_PADRE = {
+    ESTADO: 'ESTADO',
+    TIPO_MFA: 'TIPO_MFA',
+    MOTIVO_RESTRICCION: 'MOTIVO_RESTRICCION'
+} as const;
